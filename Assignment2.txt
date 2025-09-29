@@ -1,0 +1,224 @@
+1)
+select e.ename,e.deptno,d.dname,e.sal,e.comm
+from emp e,dept d;
+
+    -> from emp e,dept d;
++--------+--------+------------+---------+---------+
+| ename  | deptno | dname      | sal     | comm    |
++--------+--------+------------+---------+---------+
+| SMITH  |     20 | OPERATIONS |  880.00 |    NULL |
+| SMITH  |     20 | SALES      |  880.00 |    NULL |
+| SMITH  |     20 | RESEARCH   |  880.00 |    NULL |
+| SMITH  |     20 | ACCOUNTING |  880.00 |    NULL |
+| ALLEN  |     30 | OPERATIONS | 1760.00 |  300.00 |
+| ALLEN  |     30 | SALES      | 1760.00 |  300.00 |
+| ALLEN  |     30 | RESEARCH   | 1760.00 |  300.00 |
+| ALLEN  |     30 | ACCOUNTING | 1760.00 |  300.00 |
+| WARD   |     30 | OPERATIONS | 1375.00 |  500.00 |
+| WARD   |     30 | SALES      | 1375.00 |  500.00 |
+| WARD   |     30 | RESEARCH   | 1375.00 |  500.00 |
+| WARD   |     30 | ACCOUNTING | 1375.00 |  500.00 |
+| JONES  |     20 | OPERATIONS | 3272.50 |    NULL |
+| JONES  |     20 | SALES      | 3272.50 |    NULL |
+| JONES  |     20 | RESEARCH   | 3272.50 |    NULL |
+| JONES  |     20 | ACCOUNTING | 3272.50 |    NULL |
+| MARTIN |     30 | OPERATIONS | 1375.00 | 1400.00 |
+| MARTIN |     30 | SALES      | 1375.00 | 1400.00 |
+| MARTIN |     30 | RESEARCH   | 1375.00 | 1400.00 |
+| MARTIN |     30 | ACCOUNTING | 1375.00 | 1400.00 |
+| BLAKE  |     30 | OPERATIONS | 3135.00 |    NULL |
+| BLAKE  |     30 | SALES      | 3135.00 |    NULL |
+| BLAKE  |     30 | RESEARCH   | 3135.00 |    NULL |
+| BLAKE  |     30 | ACCOUNTING | 3135.00 |    NULL |
+| CLARK  |     10 | OPERATIONS | 2695.00 |    NULL |
+| CLARK  |     10 | SALES      | 2695.00 |    NULL |
+| CLARK  |     10 | RESEARCH   | 2695.00 |    NULL |
+| CLARK  |     10 | ACCOUNTING | 2695.00 |    NULL |
+| SCOTT  |     20 | OPERATIONS | 3300.00 |    NULL |
+| SCOTT  |     20 | SALES      | 3300.00 |    NULL |
+| SCOTT  |     20 | RESEARCH   | 3300.00 |    NULL |
+| SCOTT  |     20 | ACCOUNTING | 3300.00 |    NULL |
+| KING   |     10 | OPERATIONS | 5500.00 |    NULL |
+| KING   |     10 | SALES      | 5500.00 |    NULL |
+| KING   |     10 | RESEARCH   | 5500.00 |    NULL |
+| KING   |     10 | ACCOUNTING | 5500.00 |    NULL |
+| TURNER |     30 | OPERATIONS | 1650.00 |    0.00 |
+| TURNER |     30 | SALES      | 1650.00 |    0.00 |
+| TURNER |     30 | RESEARCH   | 1650.00 |    0.00 |
+| TURNER |     30 | ACCOUNTING | 1650.00 |    0.00 |
+| ADAMS  |     20 | OPERATIONS | 1210.00 |    NULL |
+| ADAMS  |     20 | SALES      | 1210.00 |    NULL |
+| ADAMS  |     20 | RESEARCH   | 1210.00 |    NULL |
+| ADAMS  |     20 | ACCOUNTING | 1210.00 |    NULL |
+| JAMES  |     30 | OPERATIONS | 1045.00 |    NULL |
+| JAMES  |     30 | SALES      | 1045.00 |    NULL |
+| JAMES  |     30 | RESEARCH   | 1045.00 |    NULL |
+| JAMES  |     30 | ACCOUNTING | 1045.00 |    NULL |
+| FORD   |     20 | OPERATIONS | 3300.00 |    NULL |
+| FORD   |     20 | SALES      | 3300.00 |    NULL |
+| FORD   |     20 | RESEARCH   | 3300.00 |    NULL |
+| FORD   |     20 | ACCOUNTING | 3300.00 |    NULL |
+| MILLER |     10 | OPERATIONS | 1430.00 |    NULL |
+| MILLER |     10 | SALES      | 1430.00 |    NULL |
+| MILLER |     10 | RESEARCH   | 1430.00 |    NULL |
+| MILLER |     10 | ACCOUNTING | 1430.00 |    NULL |
++--------+--------+------------+---------+---------+
+56 rows in set (0.01 sec)
+
+2)
+select e.empno,e.job, e.ename,e.deptno,d.dname,e.sal,e.comm
+from emp e,dept d
+where  e.sal>2000 and e.job ='clerk' or e.job='salesman';
+
++-------+----------+--------+--------+------------+---------+---------+
+| empno | job      | ename  | deptno | dname      | sal     | comm    |
++-------+----------+--------+--------+------------+---------+---------+
+|  7844 | SALESMAN | TURNER |     30 | ACCOUNTING | 1650.00 |    0.00 |
+|  7654 | SALESMAN | MARTIN |     30 | ACCOUNTING | 1375.00 | 1400.00 |
+|  7521 | SALESMAN | WARD   |     30 | ACCOUNTING | 1375.00 |  500.00 |
+|  7499 | SALESMAN | ALLEN  |     30 | ACCOUNTING | 1760.00 |  300.00 |
+|  7844 | SALESMAN | TURNER |     30 | RESEARCH   | 1650.00 |    0.00 |
+|  7654 | SALESMAN | MARTIN |     30 | RESEARCH   | 1375.00 | 1400.00 |
+|  7521 | SALESMAN | WARD   |     30 | RESEARCH   | 1375.00 |  500.00 |
+|  7499 | SALESMAN | ALLEN  |     30 | RESEARCH   | 1760.00 |  300.00 |
+|  7844 | SALESMAN | TURNER |     30 | SALES      | 1650.00 |    0.00 |
+|  7654 | SALESMAN | MARTIN |     30 | SALES      | 1375.00 | 1400.00 |
+|  7521 | SALESMAN | WARD   |     30 | SALES      | 1375.00 |  500.00 |
+|  7499 | SALESMAN | ALLEN  |     30 | SALES      | 1760.00 |  300.00 |
+|  7844 | SALESMAN | TURNER |     30 | OPERATIONS | 1650.00 |    0.00 |
+|  7654 | SALESMAN | MARTIN |     30 | OPERATIONS | 1375.00 | 1400.00 |
+|  7521 | SALESMAN | WARD   |     30 | OPERATIONS | 1375.00 |  500.00 |
+|  7499 | SALESMAN | ALLEN  |     30 | OPERATIONS | 1760.00 |  300.00 |
++-------+----------+--------+--------+------------+---------+---------+
+16 rows in set (0.00 sec)
+
+3)
+select e.empno,e.job, e.ename,e.deptno,d.dname,e.sal,e.comm
+from emp e,dept d
+where  e.deptno=20 or e.deptno=30 and e.comm is null;
+
++-------+---------+-------+--------+------------+---------+------+
+| empno | job     | ename | deptno | dname      | sal     | comm |
++-------+---------+-------+--------+------------+---------+------+
+|  7902 | ANALYST | FORD  |     20 | ACCOUNTING | 3300.00 | NULL |
+|  7900 | CLERK   | JAMES |     30 | ACCOUNTING | 1045.00 | NULL |
+|  7876 | CLERK   | ADAMS |     20 | ACCOUNTING | 1210.00 | NULL |
+|  7788 | ANALYST | SCOTT |     20 | ACCOUNTING | 3300.00 | NULL |
+|  7698 | MANAGER | BLAKE |     30 | ACCOUNTING | 3135.00 | NULL |
+|  7566 | MANAGER | JONES |     20 | ACCOUNTING | 3272.50 | NULL |
+|  7369 | CLERK   | SMITH |     20 | ACCOUNTING |  880.00 | NULL |
+|  7902 | ANALYST | FORD  |     20 | RESEARCH   | 3300.00 | NULL |
+|  7900 | CLERK   | JAMES |     30 | RESEARCH   | 1045.00 | NULL |
+|  7876 | CLERK   | ADAMS |     20 | RESEARCH   | 1210.00 | NULL |
+|  7788 | ANALYST | SCOTT |     20 | RESEARCH   | 3300.00 | NULL |
+|  7698 | MANAGER | BLAKE |     30 | RESEARCH   | 3135.00 | NULL |
+|  7566 | MANAGER | JONES |     20 | RESEARCH   | 3272.50 | NULL |
+|  7369 | CLERK   | SMITH |     20 | RESEARCH   |  880.00 | NULL |
+|  7902 | ANALYST | FORD  |     20 | SALES      | 3300.00 | NULL |
+|  7900 | CLERK   | JAMES |     30 | SALES      | 1045.00 | NULL |
+|  7876 | CLERK   | ADAMS |     20 | SALES      | 1210.00 | NULL |
+|  7788 | ANALYST | SCOTT |     20 | SALES      | 3300.00 | NULL |
+|  7698 | MANAGER | BLAKE |     30 | SALES      | 3135.00 | NULL |
+|  7566 | MANAGER | JONES |     20 | SALES      | 3272.50 | NULL |
+|  7369 | CLERK   | SMITH |     20 | SALES      |  880.00 | NULL |
+|  7902 | ANALYST | FORD  |     20 | OPERATIONS | 3300.00 | NULL |
+|  7900 | CLERK   | JAMES |     30 | OPERATIONS | 1045.00 | NULL |
+|  7876 | CLERK   | ADAMS |     20 | OPERATIONS | 1210.00 | NULL |
+|  7788 | ANALYST | SCOTT |     20 | OPERATIONS | 3300.00 | NULL |
+|  7698 | MANAGER | BLAKE |     30 | OPERATIONS | 3135.00 | NULL |
+|  7566 | MANAGER | JONES |     20 | OPERATIONS | 3272.50 | NULL |
+|  7369 | CLERK   | SMITH |     20 | OPERATIONS |  880.00 | NULL |
++-------+---------+-------+--------+------------+---------+------+
+
+
+4)
+select e.ename,e.sal,s.grade
+ from emp e, salgrade s;
+
++--------+---------+-------+
+| ename  | sal     | grade |
++--------+---------+-------+
+| SMITH  |  880.00 |     5 |
+| SMITH  |  880.00 |     4 |
+| SMITH  |  880.00 |     3 |
+| SMITH  |  880.00 |     2 |
+| SMITH  |  880.00 |     1 |
+| ALLEN  | 1760.00 |     5 |
+| ALLEN  | 1760.00 |     4 |
+| ALLEN  | 1760.00 |     3 |
+| ALLEN  | 1760.00 |     2 |
+| ALLEN  | 1760.00 |     1 |
+| WARD   | 1375.00 |     5 |
+| WARD   | 1375.00 |     4 |
+| WARD   | 1375.00 |     3 |
+| WARD   | 1375.00 |     2 |
+| WARD   | 1375.00 |     1 |
+| JONES  | 3272.50 |     5 |
+| JONES  | 3272.50 |     4 |
+| JONES  | 3272.50 |     3 |
+| JONES  | 3272.50 |     2 |
+| JONES  | 3272.50 |     1 |
+| MARTIN | 1375.00 |     5 |
+| MARTIN | 1375.00 |     4 |
+| MARTIN | 1375.00 |     3 |
+| MARTIN | 1375.00 |     2 |
+| MARTIN | 1375.00 |     1 |
+| BLAKE  | 3135.00 |     5 |
+| BLAKE  | 3135.00 |     4 |
+| BLAKE  | 3135.00 |     3 |
+| BLAKE  | 3135.00 |     2 |
+| BLAKE  | 3135.00 |     1 |
+| CLARK  | 2695.00 |     5 |
+| CLARK  | 2695.00 |     4 |
+| CLARK  | 2695.00 |     3 |
+| CLARK  | 2695.00 |     2 |
+| CLARK  | 2695.00 |     1 |
+| SCOTT  | 3300.00 |     5 |
+| SCOTT  | 3300.00 |     4 |
+| SCOTT  | 3300.00 |     3 |
+| SCOTT  | 3300.00 |     2 |
+| SCOTT  | 3300.00 |     1 |
+| KING   | 5500.00 |     5 |
+| KING   | 5500.00 |     4 |
+| KING   | 5500.00 |     3 |
+| KING   | 5500.00 |     2 |
+| KING   | 5500.00 |     1 |
+| TURNER | 1650.00 |     5 |
+| TURNER | 1650.00 |     4 |
+| TURNER | 1650.00 |     3 |
+| TURNER | 1650.00 |     2 |
+| TURNER | 1650.00 |     1 |
+| ADAMS  | 1210.00 |     5 |
+| ADAMS  | 1210.00 |     4 |
+| ADAMS  | 1210.00 |     3 |
+| ADAMS  | 1210.00 |     2 |
+| ADAMS  | 1210.00 |     1 |
+| JAMES  | 1045.00 |     5 |
+| JAMES  | 1045.00 |     4 |
+| JAMES  | 1045.00 |     3 |
+| JAMES  | 1045.00 |     2 |
+| JAMES  | 1045.00 |     1 |
+| FORD   | 3300.00 |     5 |
+| FORD   | 3300.00 |     4 |
+| FORD   | 3300.00 |     3 |
+| FORD   | 3300.00 |     2 |
+| FORD   | 3300.00 |     1 |
+| MILLER | 1430.00 |     5 |
+| MILLER | 1430.00 |     4 |
+| MILLER | 1430.00 |     3 |
+| MILLER | 1430.00 |     2 |
+| MILLER | 1430.00 |     1 |
++--------+---------+-------+
+
+5)
+select e.ename, d.deptno,d.loc ,d.dname
+from emp e, dept d
+where e.deptno=d.deptno and e.job='clerk';
+
++--------+--------+----------+------------+
+| ename  | deptno | loc      | dname      |
++--------+--------+----------+------------+
+| MILLER |     10 | NEW YORK | ACCOUNTING |
+| ADAMS  |     20 | DALLAS   | RESEARCH   |
+| SMITH  |     20 | DALLAS   | RESEARCH   |
+| JAMES  |     30 | CHICAGO  | SALES      |

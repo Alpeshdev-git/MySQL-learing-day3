@@ -1,0 +1,55 @@
+
+2)
+select * from emp
+where regexp_like(ename,'^[am].*[re]$') and regexp_like(ename,'.*[re]$');
+
+11)
+select * from emp
+where  regexp_like(ename,'^[am].*e$');
+
+
+16)
+select * from emp
+where regexp_like(ename,'..l.*[.e]');
+
+20)
+select ename,empno,sal,comm, sal+(sal*10)/100 "new salary"
+from emp
+where regexp_like (ename,'^[ams]');
+
+21)
+select * from emp
+where regexp_like(ename,'^a.*[ns]$') or deptno=10;
+
+22)
+select * from emp
+where length(ename)>8;
+
+23)
+select * from emp
+where regexp_like(ename,'[.e]');
+
+24)
+select * from emp
+where regexp_like(ename,'^[as].[an].*[ns]$');
+
+25)
+select * from emp
+where regexp_like(ename,'^a') and deptno=20;
+
+26)
+select * from emp
+where regexp_like(job,'..[ce].*k$');
+
+27)
+select * from emp
+where regexp_like(job,'..l.*[m]..');
+
+28)
+select * from emp
+where regexp_like(ename,'[er]$');
+
+
+29)
+select * from emp
+where regexp_like(ename,'^s') and comm is null;

@@ -1,0 +1,204 @@
+1)
+select deptno, sum(sal) as total_salary
+from emp
+group by deptno;
+
++--------+--------------+
+| deptno | total_salary |
++--------+--------------+
+|     20 |     11962.50 |
+|     30 |     10340.00 |
+|     10 |      9625.00 |
++--------+--------------+
+
+2)
+select deptno, sum(sal) as total_salary
+from emp
+group by deptno
+having sum(sal)>10000;
+
++--------+--------------+
+| deptno | total_salary |
++--------+--------------+
+|     20 |     11962.50 |
+|     30 |     10340.00 |
++--------+--------------+
+
+
+3)
+select job,sum(sal) as total_salary
+from emp
+where deptno <>30
+group by job
+having sum(sal)>900;
+
++-----------+--------------+
+| job       | total_salary |
++-----------+--------------+
+| CLERK     |      3520.00 |
+| MANAGER   |      5967.50 |
+| ANALYST   |      6600.00 |
+| PRESIDENT |      5500.00 |
++-----------+--------------+
+
+
+4,15)
+select job,max(sal)
+from emp
+where job in('clerk','salesman','manager') and deptno in(20,30)
+group by job 
+order by max(sal) desc;
++----------+----------+
+| job      | max(sal) |
++----------+----------+
+| MANAGER  |  3272.50 |
+| SALESMAN |  1760.00 |
+| CLERK    |  1210.00 |
++----------+----------+
+
+
+5)
+
+select job,count(*)
+from emp
+group by job
+having sum(sal)>3000;
+
+
++-----------+----------+
+| job       | count(*) |
++-----------+----------+
+| CLERK     |        4 |
+| SALESMAN  |        4 |
+| MANAGER   |        3 |
+| ANALYST   |        2 |
+| PRESIDENT |        1 |
++-----------+----------+
+
+6)
+
+select deptno,count(*)
+from emp
+group by deptno
+having count(*)>4;
+
++--------+----------+
+| deptno | count(*) |
++--------+----------+
+|     20 |        5 |
+|     30 |        6 |
++--------+----------+
+
+7)
+
+select deptno ,min(sal),sum(sal)
+from emp
+where job='manager'
+group by deptno;
+
++--------+----------+----------+
+| deptno | min(sal) | sum(sal) |
++--------+----------+----------+
+|     20 |  3272.50 |  3272.50 |
+|     30 |  3135.00 |  3135.00 |
+|     10 |  2695.00 |  2695.00 |
++--------+----------+----------+
+
+
+8)
+select job,sum(sal),count(*)
+from emp
+where job='clerk'
+group by job;
+having count(*)>2;
+
+
++-------+----------+----------+
+| job   | sum(sal) | count(*) |
++-------+----------+----------+
+| CLERK |  4565.00 |        4 |
++-------+----------+----------+
+
+9)
+
+select deptno ,count(*)
+from emp
+where sal>1500
+group by deptno;
+
++--------+----------+
+| deptno | count(*) |
++--------+----------+
+|     30 |        3 |
+|     20 |        3 |
+|     10 |        2 |
++--------+----------+
+
+
+10)
+select deptno,count(*)
+from emp
+where job='analyst'
+group by deptno;
+
++--------+----------+
+| deptno | count(*) |
++--------+----------+
+|     20 |        2 |
++--------+----------+
+
+
+11)
+select job,sum(sal),min(sal),max(sal)
+from emp
+where job='clerk'
+group by job;
+ 
++-------+----------+----------+----------+
+| job   | sum(sal) | min(sal) | max(sal) |
++-------+----------+----------+----------+
+| CLERK |  4565.00 |   880.00 |  1430.00 |
++-------+----------+----------+----------+
+
+
+12)
+
+select ename,deptno,sal, max(sal)
+from emp
+where deptno=10
+group by deptno,sal,ename
+having max(sal)
+order by max(sal)
+limit 1;
+
++--------+--------+---------+----------+
+| ename  | deptno | sal     | max(sal) |
++--------+--------+---------+----------+
+| MILLER |     10 | 1430.00 |  1430.00 |
+
+
+13)
+select count(*)
+from emp
+where comm is not null;
+
++----------+
+| count(*) |
++----------+
+|        4 |
++----------+
+
+14)
+select sum(sal)
+from emp
+where date_format(hiredate,'%Y')>1981;
+
++----------+
+| sum(sal) |
++----------+
+|  5940.00 |
++----------+
+
+
+15)
+
